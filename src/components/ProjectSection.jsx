@@ -40,8 +40,7 @@ function ProjectsSection() {
                                 "Secured user authentication via JWT and enabled scalable video storage with Cloudinary.",
                                 "Implemented RESTful APIs and designed responsive UI, enhancing cross-device accessibility.",
                             ],
-                            // TODO: Replace with your actual Live URL
-                            liveUrl: "#",
+                            liveUrl: "https://my-yt-project-omega.vercel.app/",
                             githubUrl: "https://github.com/oohasree/YouTube-Clone",
                         }}
                     />
@@ -64,8 +63,7 @@ function ProjectsSection() {
                                 "Designed and built a modern, responsive portfolio using React and Tailwind CSS with a dynamic project showcase.",
                                 "Implemented smooth animations and modern UX using GSAP and Framer Motion with reusable motion components.",
                             ],
-                            // TODO: Replace with your actual Live URL
-                            liveUrl: "#",
+                            liveUrl: "https://my-portfolio-nine-chi-65.vercel.app/",
                             githubUrl: "https://github.com/oohasree/My_Portfolio",
                         }}
                     />
@@ -93,8 +91,7 @@ function ProjectsSection() {
                                 "Integrated Stripe API for secure payments and Redux for efficient state management.",
                                 "Increased loading speed by 25% through lazy loading and optimized database indexing.",
                             ],
-                            // TODO: Replace with your actual Live URL
-                            liveUrl: "#",
+                            liveUrl: "https://shoppy-globe-full-stack.vercel.app/",
                             githubUrl: "https://github.com/oohasree/ShoppyGlobe-FullStack-",
                         }}
                     />
@@ -120,8 +117,7 @@ function ProjectsSection() {
                                 "Designed an online library system with book catalog browsing and category search functionality.",
                                 "Implemented real-time search and responsive UI for seamless user experience.",
                             ],
-                            // TODO: Replace with your actual Live URL
-                            liveUrl: "#",
+                            liveUrl: "https://online-library-system-chi.vercel.app/",
                             githubUrl: "https://github.com/oohasree/Online-library-system",
                         }}
                     />
