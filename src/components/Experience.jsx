@@ -8,6 +8,7 @@ gsap.registerPlugin(ScrollTrigger);
 const experiences = [
     {
         id: 0,
+        img: "/assets/udrcraft.png",
         initials: "UC",
         role: "Full Stack Intern",
         company: "UdrCrafts",
@@ -28,6 +29,7 @@ const experiences = [
     },
     {
         id: 1,
+        img: "/assets/genpect.png",
         initials: "GP",
         role: "Process Associate",
         company: "Genpact",
@@ -46,6 +48,7 @@ const experiences = [
     },
     {
         id: 2,
+        img: "/assets/real page.png",
         initials: "RP",
         role: "Speech Analyst",
         company: "RealPage",
@@ -121,7 +124,7 @@ const Experience = () => {
                                         <img
                                             src={exp.img}
                                             alt={`${exp.company} logo`}
-                                            className="w-full h-full object-cover"
+                                            className="w-full h-full object-contain p-1 bg-white"
                                         />
                                     ) : (
                                         <span>{exp.initials}</span>
