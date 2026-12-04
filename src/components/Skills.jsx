@@ -1,15 +1,18 @@
 import { useEffect, useRef } from "react";
 import {
     FaHtml5, FaCss3Alt, FaJs, FaReact, FaBootstrap,
-    FaGitAlt, FaGithub, FaNodeJs
+    FaGitAlt, FaGithub, FaNodeJs, FaPython, FaLock,
+    FaBrain, FaUsers, FaComments, FaLightbulb, FaSyncAlt,
+    FaUserTie, FaMobileAlt, FaCubes
 } from "react-icons/fa";
 
 import {
     SiTailwindcss, SiMysql, SiMongodb,
-    SiFigma, SiVercel, SiExpress, SiNextdotjs
+    SiVercel, SiExpress, SiNextdotjs,
+    SiRedux, SiPostman, SiJsonwebtokens
 } from "react-icons/si";
 
-import { MdApi } from "react-icons/md";
+import { MdApi, MdArchitecture } from "react-icons/md";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -34,50 +37,54 @@ function Skills() {
 
     // Frontend Skills
     const frontendSkills = [
+        { icon: FaPython, label: "Python", className: "text-[#3776AB]" },
+        { icon: FaHtml5, label: "HTML", className: "text-[#E34F26]" },
+        { icon: FaCss3Alt, label: "CSS", className: "text-[#1572B6]" },
         { icon: FaJs, label: "JavaScript", className: "text-[#F7DF1E]" },
         { icon: FaReact, label: "React.js", className: "text-[#61DBFB]" },
         { icon: SiNextdotjs, label: "Next.js", className: "text-black dark:text-white" },
-        { icon: FaHtml5, label: "HTML", className: "text-[#E34F26]" },
-        { icon: FaCss3Alt, label: "CSS", className: "text-[#1572B6]" },
+        { icon: SiRedux, label: "Redux", className: "text-[#764ABC]" },
         { icon: SiTailwindcss, label: "Tailwind CSS", className: "text-[#38BDF8]" },
+        { icon: FaBootstrap, label: "Bootstrap", className: "text-[#7952B3]" },
+        { icon: FaMobileAlt, label: "Responsive Design", className: "text-[#10B981]" },
+        { icon: FaBrain, label: "AI", className: "text-[#EC4899]" },
     ];
 
     // Backend Skills
     const backendSkills = [
         { icon: FaNodeJs, label: "Node.js", className: "text-[#68A063]" },
         { icon: SiExpress, label: "Express.js", className: "text-[#999999]" },
-        { icon: MdApi, label: "REST API", className: "text-[#4FC3F7]" },
+        { icon: MdApi, label: "RESTful APIs", className: "text-[#4FC3F7]" },
+        { icon: FaLock, label: "Authentication & Authorization", className: "text-[#F59E0B]" },
+        { icon: SiJsonwebtokens, label: "JWT", className: "text-[#D63AFF]" },
+        { icon: MdArchitecture, label: "MVC Architecture", className: "text-[#6366F1]" },
+        { icon: FaBrain, label: "AI Integration", className: "text-[#EC4899]" },
     ];
 
-    // Database Skills
-    const databases = [
+    // Cloud, Tools & Databases
+    const toolsAndDatabases = [
+        { icon: FaGitAlt, label: "Git", className: "text-[#F1502F]" },
+        { icon: FaGithub, label: "GitHub", className: "text-black dark:text-white" },
+        { icon: SiPostman, label: "Postman", className: "text-[#FF6C37]" },
+        { icon: SiVercel, label: "Vercel", className: "text-black dark:text-white" },
+        { icon: RenderIcon, label: "Render", isCustom: true },
         { icon: SiMongodb, label: "MongoDB", className: "text-[#4DB33D]" },
         { icon: SiMysql, label: "MySQL", className: "text-[#00758F]" },
     ];
 
-    // Tools & Platforms
-    const tools = [
-        { icon: FaGitAlt, label: "Git", className: "text-[#F1502F]" },
-        { icon: FaGithub, label: "GitHub", className: "text-black dark:text-white" },
-        { icon: SiFigma, label: "Figma", className: "text-[#A259FF]" },
-        { icon: SiVercel, label: "Vercel", className: "text-black dark:text-white" },
-        { icon: RenderIcon, label: "Render", isCustom: true },
-        { icon: FaJs, label: "Tool Calling (JS)", className: "text-[#FF9800]" },
-    ];
-
     // Soft Skills
     const softSkills = [
-        { icon: FaJs, label: "Problem Solving", className: "text-[#FF5722]" },
-        { icon: FaReact, label: "Communication", className: "text-[#61DBFB]" },
-        { icon: FaGithub, label: "Teamwork", className: "text-[#29B6F6]" },
-        { icon: SiFigma, label: "Adaptability", className: "text-[#A259FF]" },
+        { icon: FaLightbulb, label: "Problem Solving", className: "text-[#F59E0B]" },
+        { icon: FaComments, label: "Communication", className: "text-[#38BDF8]" },
+        { icon: FaUsers, label: "Teamwork", className: "text-[#22C55E]" },
+        { icon: FaSyncAlt, label: "Adaptability", className: "text-[#A855F7]" },
+        { icon: FaUserTie, label: "Leadership", className: "text-[#3B82F6]" },
     ];
 
-    // AI & Advanced
-    const aiSkills = [
-        { icon: FaReact, label: "AI & Machine Learning Models", className: "text-[#61DBFB]" },
-        { icon: FaJs, label: "LangChain & LLM Research", className: "text-[#FF5722]" },
-        { icon: FaGithub, label: "Web3 & Blockchain (dApps)", className: "text-[#29B6F6]" },
+    // AI & Blockchain
+    const aiAndBlockchain = [
+        { icon: FaBrain, label: "AI/ML Model Integration", className: "text-[#EC4899]" },
+        { icon: FaCubes, label: "Blockchain-based dApps", className: "text-[#6366F1]" },
     ];
 
     useEffect(function () {
@@ -116,12 +123,11 @@ function Skills() {
 
                 {/* Skill Groups */}
                 {[
-                    ["Front End", frontendSkills],
-                    ["Back End", backendSkills],
-                    ["Databases", databases],
-                    ["Tools & Platforms", tools],
+                    ["Frontend", frontendSkills],
+                    ["Backend", backendSkills],
+                    ["Cloud, Tools & Databases", toolsAndDatabases],
                     ["Soft Skills", softSkills],
-                    ["AI & Advanced", aiSkills],
+                    ["AI & Blockchain", aiAndBlockchain],
                 ].map(function ([title, skillList]) {
                     return (
                         <div key={title} className="skill-block">

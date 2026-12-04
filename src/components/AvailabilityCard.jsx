@@ -8,7 +8,7 @@ function AvailabilityCard() {
                 <p className="font-semibold text-base">Available for work</p>
             </div>
             <p className="text-sm md:ml-4 text-green-700 dark:text-green-400">
-                Currently seeking exciting full-time roles or internships where I can learn, grow, and contribute.
+                Full Stack Developer seeking dynamic software engineering roles to contribute technical expertise and deliver impactful solutions.
             </p>
         </div>
     );

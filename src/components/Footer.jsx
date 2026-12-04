@@ -2,6 +2,7 @@ import React, { useRef, useEffect } from 'react';
 import { FiGithub, FiLinkedin, FiMail, FiArrowUp } from 'react-icons/fi';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { profile } from '../data/profile';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -28,6 +29,9 @@ function Footer() {
         }
     }, []);
 
+    const isGithubExternal = profile.githubUrl.startsWith("http");
+    const isLinkedinExternal = profile.linkedinUrl.startsWith("http");
+
     return (
         <footer
             ref={footerRef}
@@ -37,22 +41,40 @@ function Footer() {
 
                 {/* Name & Role */}
                 <h2 className="text-2xl font-bold text-foreground">
-                   Ravi Kumar
+                    {profile.name}
                 </h2>
 
                 <p className="text-sm text-muted-foreground text-center [text-shadow:_0_1px_6px_rgba(34,197,94,0.2)] px-4">
-                    Crafting seamless user experiences & building meaningful digital products.
+                    Crafting scalable web applications, RESTful APIs &amp; seamless user experiences.
                 </p>
 
                 {/* Social Icons */}
                 <div className="flex justify-center gap-5 mt-4">
-                    <a href="https://github.com/RAVI8054" target="_blank" rel="noreferrer" className="p-3 rounded-lg bg-muted/40 dark:bg-[#1a1a1a] hover:bg-muted/60 dark:hover:bg-[#222] transition shadow-md">
+                    <a
+                        href={profile.githubUrl}
+                        aria-label="GitHub"
+                        target={isGithubExternal ? "_blank" : undefined}
+                        rel={isGithubExternal ? "noreferrer" : undefined}
+                        className="p-3 rounded-lg bg-muted/40 dark:bg-[#1a1a1a] hover:bg-muted/60 dark:hover:bg-[#222] transition shadow-md"
+                    >
                         <FiGithub size={20} />
                     </a>
-                    <a href="https://www.linkedin.com/in/raviverma204" target="_blank" rel="noreferrer" className="p-3 rounded-lg bg-muted/40 dark:bg-[#1a1a1a] hover:bg-muted/60 dark:hover:bg-[#222] transition shadow-md">
+                    <a
+                        href={profile.linkedinUrl}
+                        aria-label="LinkedIn"
+                        target={isLinkedinExternal ? "_blank" : undefined}
+                        rel={isLinkedinExternal ? "noreferrer" : undefined}
+                        className="p-3 rounded-lg bg-muted/40 dark:bg-[#1a1a1a] hover:bg-muted/60 dark:hover:bg-[#222] transition shadow-md"
+                    >
                         <FiLinkedin size={20} />
                     </a>
-                    <a href="mailto:ravi.mrvr@gmail.com" className="p-3 rounded-lg bg-muted/40 dark:bg-[#1a1a1a] hover:bg-muted/60 dark:hover:bg-[#222] transition shadow-md">
+                    <a
+                        href={profile.gmailUrl}
+                        aria-label="Gmail"
+                        target="_blank"
+                        rel="noreferrer"
+                        className="p-3 rounded-lg bg-muted/40 dark:bg-[#1a1a1a] hover:bg-muted/60 dark:hover:bg-[#222] transition shadow-md"
+                    >
                         <FiMail size={20} />
                     </a>
                 </div>
@@ -66,10 +88,10 @@ function Footer() {
 
                 {/* Copyright */}
                 <p className="text-xs text-muted-foreground">
-                    © 2025 Ravi kumar. All rights reserved.
+                    © {new Date().getFullYear()} {profile.name}. All rights reserved.
                 </p>
                 <p className="text-xs text-muted-foreground">
-                    Built with React & GSAP — Designed thoughtfully, coded carefully.
+                    Built with React &amp; GSAP — Designed thoughtfully, coded carefully.
                 </p>
 
                 {/* Back to Top */}

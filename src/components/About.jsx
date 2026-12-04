@@ -1,8 +1,9 @@
 import { useRef, useEffect } from "react";
-import { FaGithub, FaLinkedin, FaEnvelope, FaMapMarkerAlt } from "react-icons/fa";
+import { FaGithub, FaLinkedin, FaEnvelope, FaMapMarkerAlt, FaPhoneAlt } from "react-icons/fa";
 import FloatingIcons from "./FloatingIcons";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { profile } from "../data/profile";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -13,8 +14,8 @@ function About() {
         var tl = gsap.timeline({
             scrollTrigger: {
                 trigger: aboutRef.current,
-                start: "top 80%", // When top of section hits 80% of viewport
-                toggleActions: "play none none none", // Play animation once
+                start: "top 80%",
+                toggleActions: "play none none none",
             }
         });
 
@@ -25,35 +26,47 @@ function About() {
 
     }, []);
 
+    const socialLinks = [
+        { href: profile.githubUrl, label: "GitHub", icon: <FaGithub /> },
+        { href: profile.linkedinUrl, label: "LinkedIn", icon: <FaLinkedin className="text-blue-600 dark:text-blue-400" /> },
+        { href: profile.gmailUrl, label: "Gmail", icon: <FaEnvelope className="text-red-500 dark:text-red-400" /> },
+    ];
+
     return (
         <section ref={aboutRef} id="about" className="py-20 bg-background text-foreground transition-colors duration-300">
             <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-16 md:gap-20">
 
                 {/* Left Section */}
                 <div className="md:w-full space-y-6">
-                    <h2 className="reveal text-4xl font-bold">Hii, Ravi Kumar 👋</h2>
-                    <p className="reveal text-lg text-primary font-semibold">FullStack Developer</p>
+                    <h2 className="reveal text-4xl font-bold">Hi, I&apos;m {profile.name} 👋</h2>
+                    <p className="reveal text-lg text-primary font-semibold">{profile.role}</p>
 
                     <div className="reveal flex flex-wrap items-center gap-6 text-gray-600 dark:text-gray-400 text-sm">
                         <div className="flex items-center gap-2">
                             <FaEnvelope className="text-base text-foreground" />
-                            <a href="mailto:ravi.mrvr@gmail.com" className="hover:underline break-all">
-                                ravi.mrvr@gmail.com
+                            <a href={`mailto:${profile.email}`} className="hover:underline break-all">
+                                {profile.email}
+                            </a>
+                        </div>
+                        <div className="flex items-center gap-2">
+                            <FaPhoneAlt className="text-sm text-foreground" />
+                            <a href={`tel:${profile.phone.replace(/[^+\d]/g, "")}`} className="hover:underline">
+                                {profile.phone}
                             </a>
                         </div>
                         <div className="flex items-center gap-2">
                             <FaMapMarkerAlt className="text-base text-red-500" />
-                            <span>Hanumangarh,Rajasthan,India</span>
+                            <span>{profile.location}</span>
                         </div>
                     </div>
 
                     <p className="reveal text-base leading-relaxed text-gray-700 dark:text-gray-300">
-                        I build complete web applications — frontend, backend, and everything in between. What I love most is turning ideas into functional, user-friendly experiences. I’m always exploring new technologies and focused on writing clean, efficient, and maintainable code.
+                        {profile.summary}
                     </p>
 
                     <div className="reveal flex flex-wrap items-center gap-4 mt-4">
                         <a
-                            href="/assets/RaviKumar.pdf"
+                            href={profile.resumeUrl}
                             download
                             className="px-4 py-2 bg-primary text-black dark:text-white rounded-lg border border-gray-400 shadow-md text-sm sm:text-base flex items-center gap-2 transition duration-300 hover:bg-white hover:text-black dark:hover:bg-gray-100 dark:hover:text-black"
                         >
@@ -68,14 +81,17 @@ function About() {
                         </a>
 
                         <div className="flex gap-3 text-xl text-foreground">
-                            {[
-                                { href: "https://github.com/RAVI8054", icon: <FaGithub /> },
-                                { href: "https://www.linkedin.com/in/raviverma204", icon: <FaLinkedin className="text-blue-600 dark:text-blue-400" /> },
-                                { href: "mailto:ravi.mrvr@gmail.com", icon: <FaEnvelope className="text-black dark:text-gray-400" /> },
-                            ].map(function (social, index) {
+                            {socialLinks.map(function (social) {
+                                const isExternal = social.href.startsWith("http");
                                 return (
-                                    <a key={index} href={social.href} target="_blank" rel="noopener noreferrer"
-                                        className="p-2 rounded-md border border-gray-400 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-800 transform transition duration-300 ease-in-out hover:scale-110 hover:shadow-md">
+                                    <a
+                                        key={social.label}
+                                        href={social.href}
+                                        aria-label={social.label}
+                                        target={isExternal ? "_blank" : undefined}
+                                        rel={isExternal ? "noopener noreferrer" : undefined}
+                                        className="p-2 rounded-md border border-gray-400 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-800 transform transition duration-300 ease-in-out hover:scale-110 hover:shadow-md"
+                                    >
                                         <div className="transition-transform duration-300 ease-in-out">
                                             {social.icon}
                                         </div>

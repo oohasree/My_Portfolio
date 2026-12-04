@@ -1,8 +1,9 @@
 
 import React, { useContext, useState } from 'react';
 import { FiSun, FiMoon, FiMenu, FiX } from 'react-icons/fi';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion as Motion, AnimatePresence } from 'framer-motion';
 import ThemeContext from '../context/ThemeContext';
+import { profile } from '../data/profile';
 
 function Header() {
     const { theme, toggleTheme } = useContext(ThemeContext);
@@ -13,11 +14,12 @@ function Header() {
     }
 
     const navItems = [
-        { text: "About", link: "#about" },
-        { text: "Experience", link: "#experience" },
-        { text: "Skills", link: "#skills" },
-        { text: "Projects", link: "#projects" },
-        { text: "Contact", link: "#contact" },
+        { text: "About", link: "about" },
+        { text: "Experience", link: "experience" },
+        { text: "Skills", link: "skills" },
+        { text: "Projects", link: "projects" },
+        { text: "Education", link: "education" },
+        { text: "Contact", link: "contact" },
     ];
 
     return (
@@ -26,7 +28,7 @@ function Header() {
 
                 {/* Left: Logo */}
                 <div className="text-xl font-bold tracking-tight text-gray-800 dark:text-white transition duration-300 hover:text-primary transform hover:scale-105 hover:drop-shadow-[0_0_6px_rgba(34,197,94,0.6)]">
-                    Ravi's Portfolio
+                    {profile.shortName}&apos;s Portfolio
                 </div>
 
                 {/* Center: Desktop Navigation */}
@@ -76,7 +78,7 @@ function Header() {
             {/* Animated Mobile Menu */}
             <AnimatePresence>
                 {menuOpen && (
-                    <motion.div
+                    <Motion.div
                         initial={{ opacity: 0, y: -10 }}
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -10 }}
@@ -105,7 +107,7 @@ function Header() {
                                 );
                             })}
                         </ul>
-                    </motion.div>
+                    </Motion.div>
                 )}
             </AnimatePresence>
         </header>

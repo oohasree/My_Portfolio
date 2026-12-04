@@ -8,13 +8,14 @@ function ProjectsSection() {
                 {/* Single Heading at Top */}
                 <h2 className="text-4xl font-bold mb-16 text-start">Projects</h2>
 
-                {/* All  projects below */}
+                {/* All projects below */}
                 <div className="space-y-20">
                     <ProjectCard
                         project={{
-                            title: "MyTube (YouTube Clone)",
+                            title: "YouTube Clone",
+                            year: "2025",
                             description:
-                                "A full-stack YouTube clone built with video uploading, playback, user channels, likes, comments, and authentication. Users can explore trending videos, search content, and subscribe to channels.",
+                                "A full-stack video streaming platform featuring user authentication, video upload, playback, likes, comments, and channel subscriptions.",
                             images: [
                                 "/assets/yt 1.png",
                                 "/assets/yt 2.png",
@@ -24,58 +25,57 @@ function ProjectsSection() {
                                 "/assets/yt 6.png",
                                 "/assets/yt 7.png",
                                 "/assets/yt 8.png",
-
                             ],
                             techStack: [
-                                "React",
+                                "MERN",
+                                "React.js",
                                 "Node.js",
-                                "Express",
+                                "Express.js",
                                 "MongoDB",
-                                "Tailwind CSS",
-                                "JWT Auth",
+                                "JWT",
                                 "Cloudinary",
                             ],
                             features: [
-                                "Video upload with thumbnail and title",
-                                "User authentication and JWT token system",
-                                "Like, comment, and subscribe functionality",
-                                "Trending, search, and video playback",
-                                "Channel dashboard for managing content",
+                                "Engineered a video streaming platform with authentication, video upload, playback, likes, comments, and subscriptions.",
+                                "Secured user authentication via JWT and enabled scalable video storage with Cloudinary.",
+                                "Implemented RESTful APIs and designed responsive UI, enhancing cross-device accessibility.",
                             ],
-                            liveUrl: "https://you-tube-beta-five.vercel.app/",
-                            githubUrl: "https://github.com/RAVI8054/YouTube",
-                            demoVideoUrl: "https://drive.google.com/file/d/1OmWwSIS11hS5NttHVUQpN1RCpnvwBDTF/view"
-
+                            // TODO: Replace with your actual Live URL
+                            liveUrl: "#",
+                            githubUrl: "https://github.com/oohasree/YouTube-Clone",
                         }}
                     />
 
                     <ProjectCard
                         project={{
-                            title: "AI Web Movie Chatbot",
-                            description: `
-                            This project is an AI-powered movie search chat application that combines natural language understanding with intelligent query handling
-                            `,
-                            images: [
-                                "/assets/Ai 1.png",
-                                "/assets/Ai 2.png",
-                                "/assets/Ai 3.png",
-                            ],
-                            techStack: ["LangChain", "Groq", "JavaScript", "RESTapi", "MongoDB", "React", "Tool Calling"],
-                            features: [
-                                "Implemented intelligent route detection to auto-handle user intent such as title-based, genre, rating, and year-based movie searches",
-                                "Built a smart backend architecture where AI interprets messages and interacts with specific search routes for optimized database querying",
-                                "Integrated LLMs to autonomously parse and trigger relevant search routes without manual input mapping.",
-                            ],
-                            liveUrl: "https://ai-powered-movie-search-chat-app-in.vercel.app/",
-                            githubUrl: "https://github.com/RAVI8054/AI-Powered-Movie-Search-Chat-App-in-db",
-                            demoVideoUrl: "https://drive.google.com/file/d/1LUlto2jtjFt3JwdWaEcBir-OElUZe_LO/view"
-                        }}
-                    />
-                    <ProjectCard
-                        project={{
-                            title: "Shoppy Globe",
+                            title: "My Portfolio",
+                            year: "2025",
                             description:
-                                "A complete e-commerce platform with product listings, cart, and payment integration. Users can explore categories, view detailed product pages, and place orders smoothly.",
+                                "A modern, responsive developer portfolio built with React and Tailwind CSS featuring a dynamic project showcase and smooth scroll animations.",
+                            images: [],
+                            techStack: [
+                                "React",
+                                "Tailwind CSS",
+                                "JavaScript",
+                                "GSAP",
+                                "Framer Motion",
+                            ],
+                            features: [
+                                "Designed and built a modern, responsive portfolio using React and Tailwind CSS with a dynamic project showcase.",
+                                "Implemented smooth animations and modern UX using GSAP and Framer Motion with reusable motion components.",
+                            ],
+                            // TODO: Replace with your actual Live URL
+                            liveUrl: "#",
+                            githubUrl: "https://github.com/oohasree/My_Portfolio",
+                        }}
+                    />
+
+                    <ProjectCard
+                        project={{
+                            title: "ShoppyGlobe E-commerce Platform",
+                            year: "2025",
+                            description:
+                                "A scalable e-commerce web application with product catalog, filtering, cart, checkout features, and Stripe payment integration.",
                             images: [
                                 "/assets/shoppy 1.png",
                                 "/assets/shoppy 2.png",
@@ -84,58 +84,47 @@ function ProjectsSection() {
                             techStack: [
                                 "React",
                                 "Redux",
-                                "Tailwind CSS",
-                                "Express",
-                                "MongoDB",
+                                "Axios",
+                                "REST API",
                                 "Stripe API",
                             ],
                             features: [
-                                "Product catalog with category-based filtering",
-                                "Interactive cart with add/remove functionality",
-                                "Responsive product detail pages with dynamic routing",
-                                "Modern and responsive UI with Tailwind CSS",
-                                "Built using React and Redux for state management"
+                                "Developed scalable e-commerce web app with product catalog, filtering, cart, and checkout features.",
+                                "Integrated Stripe API for secure payments and Redux for efficient state management.",
+                                "Increased loading speed by 25% through lazy loading and optimized database indexing.",
                             ],
-                            liveUrl: "https://shoppy-globe-e-commerce-fronted.vercel.app/",
-                            githubUrl: "https://github.com/RAVI8054/ShoppyGlobe-E-commerce-Fronted",
-                            demoVideoUrl: "https://drive.google.com/file/d/11wwFYiCbduZTSqi1guXEi9fSo76IKJFN/view"
+                            // TODO: Replace with your actual Live URL
+                            liveUrl: "#",
+                            githubUrl: "https://github.com/oohasree/ShoppyGlobe-FullStack-",
                         }}
                     />
 
                     <ProjectCard
                         project={{
                             title: "Online Library System",
+                            year: "2025",
                             description:
-                                "Manage and add books with category-based browsing and real-time search. Seamlessly track borrowings with authentication and dashboard control",
+                                "An online library system featuring book catalog browsing, category filtering, and real-time search in a responsive interface.",
                             images: [
                                 "/assets/library 2.png",
                                 "/assets/library 3.png",
                                 "/assets/library 4.png",
                                 "/assets/library 5.png",
-
                             ],
                             techStack: [
                                 "React",
-                                "Node.js",
-                                "Express",
-                                "MongoDB",
                                 "Tailwind CSS",
+                                "JavaScript",
                             ],
                             features: [
-                                "Add new books and maintain an up-to-date catalog",
-                                "Display and browse all books with search by author and category",
-                                "Efficient search functionality for quick filtering",
-                                "Responsive, user-friendly interface for library browsing",
-                                "Open-access system allowing anyone to view and manage the book catalog"
+                                "Designed an online library system with book catalog browsing and category search functionality.",
+                                "Implemented real-time search and responsive UI for seamless user experience.",
                             ],
-                            liveUrl: "https://online-library-system-chi.vercel.app/",
-                            githubUrl: "https://github.com/RAVI8054/Online_Library_System",
-                            demoVideoUrl: "https://drive.google.com/file/d/1g-jO8ggPczk3AUFzF0kY4KNXK3dDuhAv/view"
+                            // TODO: Replace with your actual Live URL
+                            liveUrl: "#",
+                            githubUrl: "https://github.com/oohasree/Online-library-system",
                         }}
                     />
-
-
-
                 </div>
             </div>
         </section>

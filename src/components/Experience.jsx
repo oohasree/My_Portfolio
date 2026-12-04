@@ -1,57 +1,65 @@
 import React, { useEffect, useRef } from "react";
-import { motion } from "framer-motion";
+import { motion as Motion } from "framer-motion";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
-export const experiences = [
+const experiences = [
     {
         id: 0,
-        img: "/assets/Block.png",
-        role: "AI & Tech Decentralized Intern",
-        company: "BlockesBlock",
-        date: "11 Aug- Present",
-        desc: `I worked as an AI & Tech Decentralized Intern at BlockesBlock, where I contributed to the design,
- evaluation, and deployment of AI/ML models for real-world applications. My responsibilities included 
- optimizing large language models (LLMs), building user-friendly React-based solutions, and implementing 
- Web3 functionalities for decentralized applications.
-I also focused on analyzing and improving AI-driven and blockchain-powered systems, while researching
-emerging trends in AI, LLMs, and decentralized technologies to drive innovation within the team.`,
+        initials: "UC",
+        role: "Full Stack Intern",
+        company: "UdrCrafts",
+        date: "08/2025 – Present · Remote",
+        points: [
+            "Developed a MERN-based e-commerce site from scratch with search filters, secure auth, and payment integration; boosted performance by 25%.",
+            "Built admin dashboard for product management and customer tracking to improve analytics and business operations.",
+        ],
         skills: [
-            "AI & Machine Learning Models",
-            "Web3",
-            "Blockchain (dApp development)",
+            "React.js",
             "Node.js",
-            "Next.js",
+            "Express.js",
             "MongoDB",
-            "REST APIs",
-            "Problem Solving & Research",
-            "Git/GitHub",
-            "Tailwind CSS",
-            "JavaScript",
+            "RESTful APIs",
+            "Authentication & Authorization",
+            "Payment Integration",
         ],
     },
     {
         id: 1,
-        img: "/assets/Internshala.png",
-        role: "Full Stack developer trainee ",
-        company: "Internshala Training",
-        date: "Dec 2024 - july 2025",
-        desc: `I completed the Full Stack Development Placement Guarantee Training at Internshala, where I gained hands-on experience in JavaScript, React, Node.js, Express.js, MongoDB, and MySQL. During this training, I built real-world projects including an e-commerce application (ShoppyGlobe), an AI-powered movie search chat app, and a YouTube-inspired video platform. I also strengthened my problem-solving skills through DSA in JavaScript and worked with tools like Git, GitHub, Postman, and Thunder Client for version control and API testing. This training helped me develop industry-ready skills in frontend, backend, and full-stack web application development.`,
+        initials: "GP",
+        role: "Process Associate",
+        company: "Genpact",
+        date: "10/2023 – 05/2025 · On-site",
+        points: [
+            "Manage day-to-day operations including issue resolution in line with SOPs and SLAs.",
+            "Demonstrate strong problem-solving, communication, and adaptability across multiple process areas such as FA and IT.",
+        ],
         skills: [
-            "HTML",
-            "CSS",
-            "Git/GitHub",
-            "Tailwind CSS",
-            "JavaScript",
-            "ReactJS",
-            "Redux",
-            "Node.js",
-            "Express.js",
-            "MongoDb",
-            "REST APIs",
-            "Problem Solving & Research"
+            "Operations",
+            "SOPs & SLAs",
+            "Problem Solving",
+            "Communication",
+            "Adaptability",
+        ],
+    },
+    {
+        id: 2,
+        initials: "RP",
+        role: "Speech Analyst",
+        company: "RealPage",
+        date: "08/2020 – 06/2023 · Remote",
+        points: [
+            "Analyze customer interactions (calls/chats) to evaluate speech quality, compliance, and communication effectiveness, providing actionable feedback for improvement.",
+            "Identify trends, gaps, and training needs through speech data analysis to enhance customer experience and meet quality standards.",
+        ],
+        skills: [
+            "Speech Data Analysis",
+            "Quality Assurance",
+            "Compliance",
+            "Communication",
+            "Trend Analysis",
         ],
     },
 ];
@@ -60,7 +68,7 @@ const Experience = () => {
     const sectionRef = useRef(null);
 
     useEffect(() => {
-        const targets = gsap.utils.toArray(".gsap-reveal");
+        const targets = sectionRef.current.querySelectorAll(".gsap-reveal");
 
         gsap.fromTo(
             targets,
@@ -98,8 +106,8 @@ const Experience = () => {
 
                 {/* Timeline */}
                 <div className="space-y-12">
-                    {experiences.map((exp, index) => (
-                        <motion.div
+                    {experiences.map((exp) => (
+                        <Motion.div
                             key={exp.id}
                             whileHover={{ scale: 1.02 }}
                             transition={{ type: "spring", stiffness: 200 }}
@@ -107,17 +115,21 @@ const Experience = () => {
                         >
                             {/* Header */}
                             <div className="flex flex-col sm:flex-row items-center sm:items-start sm:space-x-6">
-                                {/* Logo */}
-                                <div className="w-16 h-16 rounded-lg overflow-hidden border border-gray-300 dark:border-gray-500 bg-white flex-shrink-0">
-                                    <img
-                                        src={exp.img}
-                                        alt={`${exp.company} logo`}
-                                        className="w-full h-full object-cover"
-                                    />
+                                {/* Logo / Initials */}
+                                <div className="w-16 h-16 rounded-lg overflow-hidden border border-gray-300 dark:border-gray-500 bg-[#8245ec]/10 text-[#8245ec] flex items-center justify-center flex-shrink-0 font-bold text-xl">
+                                    {exp.img ? (
+                                        <img
+                                            src={exp.img}
+                                            alt={`${exp.company} logo`}
+                                            className="w-full h-full object-cover"
+                                        />
+                                    ) : (
+                                        <span>{exp.initials}</span>
+                                    )}
                                 </div>
 
                                 {/* Details */}
-                                <div className="flex flex-col mt-4 sm:mt-0">
+                                <div className="flex flex-col mt-4 sm:mt-0 text-center sm:text-left">
                                     <h3 className="text-2xl font-semibold text-foreground">
                                         {exp.role}
                                     </h3>
@@ -127,9 +139,11 @@ const Experience = () => {
                             </div>
 
                             {/* Description */}
-                            <p className="mt-4 text-base text-gray-700 dark:text-gray-300 leading-relaxed">
-                                {exp.desc}
-                            </p>
+                            <ul className="mt-4 list-disc pl-5 space-y-2 text-base text-gray-700 dark:text-gray-300 leading-relaxed">
+                                {exp.points.map((point, idx) => (
+                                    <li key={idx}>{point}</li>
+                                ))}
+                            </ul>
 
                             {/* Skills */}
                             <div className="mt-4">
@@ -145,7 +159,7 @@ const Experience = () => {
                                     ))}
                                 </ul>
                             </div>
-                        </motion.div>
+                        </Motion.div>
                     ))}
                 </div>
             </div>

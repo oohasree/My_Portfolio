@@ -4,6 +4,7 @@ import AvailabilityCard from './AvailabilityCard';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import emailjs from '@emailjs/browser'; // 👈 Import EmailJS
+import { profile } from '../data/profile';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -55,6 +56,8 @@ function Contact() {
         }
     }, []);
 
+    const isLinkedInExternal = profile.linkedinUrl.startsWith("http");
+
     return (
         <footer
             ref={contactRef}
@@ -74,15 +77,36 @@ function Contact() {
                         <h2 className="text-2xl font-semibold mb-5">Contact Information</h2>
                         <div className="space-y-3">
                             {[
-                                { icon: FiMapPin, label: "Location", value: "hanumangarh, Rajasthan, India" },
-                                { icon: FiMail, label: "Email", value: "ravi.mrvr@gmail.com" },
-                                { icon: FiPhone, label: "Phone", value: "8058486203" },
+                                { icon: FiMapPin, label: "Location", value: profile.location },
+                                {
+                                    icon: FiMail,
+                                    label: "Email",
+                                    value: (
+                                        <a href={`mailto:${profile.email}`} className="underline hover:text-primary transition">
+                                            {profile.email}
+                                        </a>
+                                    )
+                                },
+                                {
+                                    icon: FiPhone,
+                                    label: "Phone",
+                                    value: (
+                                        <a href={`tel:${profile.phone.replace(/[^+\d]/g, "")}`} className="hover:text-primary transition">
+                                            {profile.phone}
+                                        </a>
+                                    )
+                                },
                                 {
                                     icon: FiLinkedin,
                                     label: "LinkedIn",
                                     value: (
-                                        <a href="https://www.linkedin.com/in/raviverma204" target="_blank" rel="noreferrer" className="underline hover:text-primary transition">
-                                            linkedin.com/in/Ravi Kumar
+                                        <a
+                                            href={profile.linkedinUrl}
+                                            target={isLinkedInExternal ? "_blank" : undefined}
+                                            rel={isLinkedInExternal ? "noreferrer" : undefined}
+                                            className="underline hover:text-primary transition"
+                                        >
+                                            {profile.linkedinLabel}
                                         </a>
                                     )
                                 }

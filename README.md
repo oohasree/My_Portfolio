@@ -1,9 +1,5 @@
-﻿# 🚀 Ravi – Developer Portfolio (React)
-A clean, responsive portfolio to showcase Frontend, Backend, AI/ML, Tools, Soft Skills, Experience, Projects, and Certifications— built with React and Tailwind.
-
-## 🔗 Live Preview
- **[View Portfolio](https://my-portfolio-black-seven-56.vercel.app/)**  
-
+# Enumula Ooha Sree – Developer Portfolio (React)
+A clean, responsive portfolio to showcase Frontend, Backend, AI/ML, Tools, Soft Skills, Experience, Projects, and Education — built with React and Tailwind.
 
 ## ✨ Features
  - ⚡ Fast & responsive SPA

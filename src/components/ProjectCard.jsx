@@ -1,6 +1,6 @@
 
 import React, { useRef, useState, useEffect } from "react";
-import { motion, useMotionValue, useTransform } from "framer-motion";
+import { motion as Motion, useMotionValue, useTransform } from "framer-motion";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
@@ -63,14 +63,15 @@ function ProjectCard({ project }) {
     }, [inView, pauseScroll]);
 
     useEffect(function () {
+        const node = cardRef.current;
         const observer = new IntersectionObserver(function (entries) {
             setInView(entries[0].isIntersecting);
         }, { threshold: 0.3 });
 
-        if (cardRef.current) observer.observe(cardRef.current);
+        if (node) observer.observe(node);
 
         return function () {
-            if (cardRef.current) observer.unobserve(cardRef.current);
+            if (node) observer.unobserve(node);
         };
     }, []);
 
@@ -105,7 +106,7 @@ function ProjectCard({ project }) {
     }, []);
 
     return (
-        <motion.section
+        <Motion.section
             ref={cardRef}
             style={{
                 ...borderStyles,
@@ -122,7 +123,7 @@ function ProjectCard({ project }) {
                 className="relative z-10"
             >
                 {showGlow && !hoveringImage && (
-                    <motion.div
+                    <Motion.div
                         className="pointer-events-none absolute"
                         style={{
                             width: "450px",
@@ -154,23 +155,42 @@ function ProjectCard({ project }) {
                             }}
                             className="w-full md:w-1/2 h-[300px] md:h-[500px] overflow-y-auto border-b md:border-b-0 md:border-r border-gray-300 dark:border-gray-700 hide-scrollbar"
                         >
-                            <div className="flex flex-col gap-2 p-2">
-                                {project.images.map(function (src, index) {
-                                    return (
-                                        <img
-                                            key={index}
-                                            src={src}
-                                            alt={"Preview " + (index + 1)}
-                                            className="w-full object-cover rounded-lg transition-transform duration-300 ease-in-out hover:scale-[1.03]"
-                                        />
-                                    );
-                                })}
-                            </div>
+                            {project.images && project.images.length > 0 ? (
+                                <div className="flex flex-col gap-2 p-2">
+                                    {project.images.map(function (src, index) {
+                                        return (
+                                            <img
+                                                key={index}
+                                                src={src}
+                                                alt={"Preview " + (index + 1)}
+                                                className="w-full object-cover rounded-lg transition-transform duration-300 ease-in-out hover:scale-[1.03]"
+                                            />
+                                        );
+                                    })}
+                                </div>
+                            ) : (
+                                <div className="w-full h-full flex flex-col items-center justify-center p-8 text-center bg-gradient-to-br from-purple-500/10 via-transparent to-green-500/10">
+                                    <span className="text-sm uppercase tracking-widest text-gray-500 dark:text-gray-400">
+                                        {project.year || "2025"}
+                                    </span>
+                                    <h4 className="text-2xl font-bold mt-2">{project.title}</h4>
+                                    <p className="text-sm text-gray-500 dark:text-gray-400 mt-2 max-w-xs">
+                                        {project.techStack.join(" · ")}
+                                    </p>
+                                </div>
+                            )}
                         </div>
 
                         <div className="w-full md:w-1/2 p-6 md:p-10 md:pb-3 space-y-6 flex flex-col justify-between">
                             <div>
-                                <h3 className="text-2xl font-bold">{project.title}</h3>
+                                <div className="flex items-center justify-between gap-2">
+                                    <h3 className="text-2xl font-bold">{project.title}</h3>
+                                    {project.year && (
+                                        <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-gray-200 dark:bg-gray-800 text-gray-700 dark:text-gray-300">
+                                            {project.year}
+                                        </span>
+                                    )}
+                                </div>
                                 <p className="text-gray-600 dark:text-gray-400 mt-2">{project.description}</p>
                                 <div className="flex flex-wrap gap-2 mt-4">
                                     {project.techStack.map(function (tech) {
@@ -196,71 +216,75 @@ function ProjectCard({ project }) {
                             </div>
 
                             <div className="flex gap-4 pb-2">
-                                <a
-                                    href={project.liveUrl}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    onMouseEnter={function () {
-                                        setPauseScroll(true);
-                                        setHoveringImage(true);
-                                        setShowGlow(false);
-                                    }}
-                                    onMouseLeave={function () {
-                                        setPauseScroll(false);
-                                        setHoveringImage(false);
-                                    }}
-                                    className="inline-flex items-center gap-2 bg-black dark:bg-white text-white dark:text-black px-4 py-2 rounded-lg font-medium transform transition duration-700 ease-in-out hover:scale-110 hover:bg-opacity-90 dark:hover:bg-gray-200"
-                                >
-                                    <svg
-                                        xmlns="http://www.w3.org/2000/svg"
-                                        width="24"
-                                        height="24"
-                                        viewBox="0 0 24 24"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        strokeWidth="2"
-                                        strokeLinecap="round"
-                                        strokeLinejoin="round"
-                                        className="lucide lucide-external-link mr-2 h-4 w-4"
+                                {project.liveUrl && (
+                                    <a
+                                        href={project.liveUrl}
+                                        target={project.liveUrl.startsWith("http") ? "_blank" : undefined}
+                                        rel={project.liveUrl.startsWith("http") ? "noopener noreferrer" : undefined}
+                                        onMouseEnter={function () {
+                                            setPauseScroll(true);
+                                            setHoveringImage(true);
+                                            setShowGlow(false);
+                                        }}
+                                        onMouseLeave={function () {
+                                            setPauseScroll(false);
+                                            setHoveringImage(false);
+                                        }}
+                                        className="inline-flex items-center gap-2 bg-black dark:bg-white text-white dark:text-black px-4 py-2 rounded-lg font-medium transform transition duration-700 ease-in-out hover:scale-110 hover:bg-opacity-90 dark:hover:bg-gray-200"
                                     >
-                                        <path d="M15 3h6v6" />
-                                        <path d="M10 14 21 3" />
-                                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-                                    </svg>
-                                    Live
-                                </a>
+                                        <svg
+                                            xmlns="http://www.w3.org/2000/svg"
+                                            width="24"
+                                            height="24"
+                                            viewBox="0 0 24 24"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            strokeWidth="2"
+                                            strokeLinecap="round"
+                                            strokeLinejoin="round"
+                                            className="lucide lucide-external-link mr-2 h-4 w-4"
+                                        >
+                                            <path d="M15 3h6v6" />
+                                            <path d="M10 14 21 3" />
+                                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                                        </svg>
+                                        Live
+                                    </a>
+                                )}
 
-                                <a
-                                    href={project.githubUrl}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    onMouseEnter={function () {
-                                        setPauseScroll(true);
-                                        setHoveringImage(true);
-                                        setShowGlow(false);
-                                    }}
-                                    onMouseLeave={function () {
-                                        setPauseScroll(false);
-                                        setHoveringImage(false);
-                                    }}
-                                    className="inline-flex items-center gap-2 bg-black dark:bg-white text-white dark:text-black px-4 py-2 rounded-lg font-medium transform transition duration-700 ease-in-out hover:scale-110 hover:bg-opacity-90 dark:hover:bg-gray-200 cursor-pointer"
-                                >
-                                    <svg
-                                        xmlns="http://www.w3.org/2000/svg"
-                                        width="24"
-                                        height="24"
-                                        viewBox="0 0 24 24"
-                                        fill="none"
-                                        stroke="currentColor"
-                                        strokeWidth="2"
-                                        strokeLinecap="round"
-                                        strokeLinejoin="round"
-                                        className="lucide lucide-github mr-2 h-4 w-4"
+                                {project.githubUrl && (
+                                    <a
+                                        href={project.githubUrl}
+                                        target={project.githubUrl.startsWith("http") ? "_blank" : undefined}
+                                        rel={project.githubUrl.startsWith("http") ? "noopener noreferrer" : undefined}
+                                        onMouseEnter={function () {
+                                            setPauseScroll(true);
+                                            setHoveringImage(true);
+                                            setShowGlow(false);
+                                        }}
+                                        onMouseLeave={function () {
+                                            setPauseScroll(false);
+                                            setHoveringImage(false);
+                                        }}
+                                        className="inline-flex items-center gap-2 bg-black dark:bg-white text-white dark:text-black px-4 py-2 rounded-lg font-medium transform transition duration-700 ease-in-out hover:scale-110 hover:bg-opacity-90 dark:hover:bg-gray-200 cursor-pointer"
                                     >
-                                        <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48A13.38 13.38 0 0 0 12 2a13.38 13.38 0 0 0-4 0C5.27.65 4.09 1 4.09 1A5.07 5.07 0 0 0 4 4.77a5.44 5.44 0 0 0-1.5 3.73c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 8 18.13V22" />
-                                    </svg>
-                                    GitHub
-                                </a>
+                                        <svg
+                                            xmlns="http://www.w3.org/2000/svg"
+                                            width="24"
+                                            height="24"
+                                            viewBox="0 0 24 24"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            strokeWidth="2"
+                                            strokeLinecap="round"
+                                            strokeLinejoin="round"
+                                            className="lucide lucide-github mr-2 h-4 w-4"
+                                        >
+                                            <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48A13.38 13.38 0 0 0 12 2a13.38 13.38 0 0 0-4 0C5.27.65 4.09 1 4.09 1A5.07 5.07 0 0 0 4 4.77a5.44 5.44 0 0 0-1.5 3.73c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 8 18.13V22" />
+                                        </svg>
+                                        GitHub
+                                    </a>
+                                )}
                                 {/* same button or some thing for demo video link --- */}
                                 {project.demoVideoUrl && (
                                     <a
@@ -302,7 +326,7 @@ function ProjectCard({ project }) {
                     </div>
                 </div>
             </div>
-        </motion.section>
+        </Motion.section>
     );
 }
 
